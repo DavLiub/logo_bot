@@ -6,9 +6,10 @@ from pathlib import Path
 
 from aiogram import Bot, Dispatcher
 from aiogram.enums import ParseMode
+from aiogram.fsm.storage.memory import MemoryStorage
 
 from src.config import load_config
-from src.db import Database
+from src.db import Database, NullDatabase
 from src.handlers import booking, misc, screening, start, topics
 from src.utils.fsm_storage import SQLiteFSMStorage
 
@@ -18,13 +19,16 @@ async def main() -> None:
     logging.basicConfig(level=logging.INFO)
     config = load_config()
 
-    db_path = Path(config.db_path)
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-
-    db = Database(str(db_path))
-    db.init()
-
-    storage = SQLiteFSMStorage(db)
+    if config.use_db:
+        db_path = Path(config.db_path)
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        db = Database(str(db_path))
+        db.init()
+        storage = SQLiteFSMStorage(db)
+    else:
+        db = NullDatabase()
+        logging.info("USE_DB=false: running without SQLite persistence.")
+        storage = MemoryStorage()
     bot = Bot(token=config.bot_token, parse_mode=ParseMode.HTML)
     dp = Dispatcher(storage=storage)
     dp["db"] = db

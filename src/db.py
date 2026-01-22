@@ -147,3 +147,38 @@ class Database:
         with self._lock:
             self._conn.execute("DELETE FROM fsm_state WHERE key = ?", (key,))
             self._conn.commit()
+
+
+class NullDatabase:
+    """No-op database for debugging without persistence."""
+
+    def init(self) -> None:
+        return None
+
+    def add_user(self, telegram_id: int, first_name: str, username: Optional[str]) -> None:
+        _ = telegram_id, first_name, username
+
+    def add_lead(
+        self,
+        telegram_id: int,
+        name: str,
+        phone: str,
+        format_pref: str,
+        time_pref: str,
+        topic: str,
+    ) -> int:
+        _ = telegram_id, name, phone, format_pref, time_pref, topic
+        return 0
+
+    def log_event(self, telegram_id: int, event: str, payload: Dict[str, Any]) -> None:
+        _ = telegram_id, event, payload
+
+    def set_fsm(self, key: str, state: Optional[str], data: Dict[str, Any]) -> None:
+        _ = key, state, data
+
+    def get_fsm(self, key: str) -> tuple[Optional[str], Dict[str, Any]]:
+        _ = key
+        return None, {}
+
+    def delete_fsm(self, key: str) -> None:
+        _ = key

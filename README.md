@@ -13,6 +13,7 @@
    - `BOT_TOKEN` — токен от BotFather.
    - `ADMIN_CHAT_ID` — ваш Telegram ID (куда слать заявки). Его можно узнать у @userinfobot.
    - `DB_PATH` — путь к SQLite базе (например `./data/bot.db`).
+   - `USE_DB` — `true` (по умолчанию) или `false` для отладки без базы.
 
 ## Запуск локально (venv)
 ```powershell

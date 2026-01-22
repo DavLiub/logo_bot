@@ -11,6 +11,7 @@ class Config:
     bot_token: str
     admin_chat_id: int
     db_path: str
+    use_db: bool
 
 
 def load_config() -> Config:
@@ -19,6 +20,7 @@ def load_config() -> Config:
     bot_token = os.getenv("BOT_TOKEN", "").strip()
     admin_chat_id_raw = os.getenv("ADMIN_CHAT_ID", "").strip()
     db_path = os.getenv("DB_PATH", "./data/bot.db").strip()
+    use_db_raw = os.getenv("USE_DB", "true").strip().lower()
 
     if not bot_token:
         raise ValueError("BOT_TOKEN is not set")
@@ -29,4 +31,5 @@ def load_config() -> Config:
         bot_token=bot_token,
         admin_chat_id=int(admin_chat_id_raw),
         db_path=db_path,
+        use_db=use_db_raw not in {"0", "false", "no", "off"},
     )
