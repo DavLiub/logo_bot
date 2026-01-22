@@ -1,0 +1,54 @@
+flowchart TD
+    Start[/Start command \/start/] --> MainMenu[Main menu]
+
+    MainMenu --> Topics[Topics menu]
+    MainMenu --> Screening[Mini screening]
+    MainMenu --> Booking[Book consultation]
+    MainMenu --> About[About]
+    MainMenu --> Policy[Policy / Disclaimer]
+
+    Topics --> TopicPick{Pick topic}
+    TopicPick -->|Other topic| OtherTopicDescription[Describe other topic]
+    OtherTopicDescription --> TopicOtherDone[Thanks + booking CTA]
+
+    TopicPick -->|Known topic| TopicAge[Ask age]
+    TopicAge --> TopicConcern{Pick concern}
+    TopicConcern -->|Other concern| TopicConcernOther[Describe concern]
+    TopicConcernOther --> TopicStarted[When did it start?]
+    TopicConcern -->|Listed concern| TopicStarted
+    TopicStarted --> TopicDone[Topic response + booking CTA]
+
+    Screening --> ScreeningIntro[Intro]
+    ScreeningIntro --> ScreeningAge[Ask age]
+    ScreeningAge --> Q1[Q1 yes/no]
+    Q1 --> Q2[Q2 yes/no]
+    Q2 --> Q3[Q3 yes/no]
+    Q3 --> Q4[Q4 yes/no]
+    Q4 --> Q5[Q5 yes/no]
+    Q5 --> Q6[Q6 yes/no]
+    Q6 --> ScreeningResult{Score}
+    ScreeningResult -->|0-1| ResultGreen[Result: green + booking CTA]
+    ScreeningResult -->|2-3| ResultYellow[Result: yellow + booking CTA]
+    ScreeningResult -->|4-6| ResultRed[Result: red + booking CTA]
+
+    Booking --> BookingIntro[Intro]
+    BookingIntro --> BookingName[Ask name]
+    BookingName --> BookingPhone[Ask phone]
+    BookingPhone --> BookingFormat[Pick format]
+    BookingFormat --> BookingTime[Pick time]
+    BookingTime --> BookingDone[Lead created + admin notify + main menu]
+
+    TopicDone --> Booking
+    TopicOtherDone --> Booking
+    ResultGreen --> Booking
+    ResultYellow --> Booking
+    ResultRed --> Booking
+
+    %% Navigation controls
+    Topics -. Back .-> TopicPick
+    Screening -. Back .-> ScreeningIntro
+    Booking -. Back .-> BookingIntro
+    AnyNavMenu(["Menu button"]) -.-> MainMenu
+
+    %% Fallbacks
+    Fallback[Unexpected text] -.-> MainMenu

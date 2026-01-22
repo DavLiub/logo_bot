@@ -6,6 +6,7 @@ from pathlib import Path
 
 from aiogram import Bot, Dispatcher
 from aiogram.enums import ParseMode
+from aiogram.client.default import DefaultBotProperties
 from aiogram.fsm.storage.memory import MemoryStorage
 
 from src.config import load_config
@@ -29,7 +30,10 @@ async def main() -> None:
         db = NullDatabase()
         logging.info("USE_DB=false: running without SQLite persistence.")
         storage = MemoryStorage()
-    bot = Bot(token=config.bot_token, parse_mode=ParseMode.HTML)
+    bot = Bot(
+        token=config.bot_token,
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+    )
     dp = Dispatcher(storage=storage)
     dp["db"] = db
     dp["config"] = config
